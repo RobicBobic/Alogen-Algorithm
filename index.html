@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALOGEN ALGORITHM</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Scan Line Effect -->
+    <div class="scan-line"></div>
+
+    <!-- Notification Area -->
+    <div id="notification" class="notification hidden"></div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <img src="logo.png" alt="ALOGEN Logo" class="logo-image">
+                    <span>ALOGEN</span>
+                </div>
+                <div class="nav-stats">
+                    <div class="stat-item">
+                        <div class="status-dot"></div>
+                        <span>LIVE</span>
+                    </div>
+                    <span class="stat-value" id="operations">5847</span>
+                    <span class="stat-value" id="uptime">99.87%</span>
+                    <span class="stat-value"><span id="traders">234</span> TRADERS</span>
+                </div>
+            </div>
+            <button id="connectWalletBtn" class="connect-btn">
+                CONNECT WALLET
+            </button>
+            <div id="walletMenu" class="wallet-menu hidden">
+                <button id="walletDisplay" class="wallet-display">
+                    <div class="wallet-dot"></div>
+                    <span id="walletShort"></span>
+                </button>
+                <div id="walletDropdown" class="wallet-dropdown hidden">
+                    <div class="dropdown-label">CONNECTED WALLET</div>
+                    <div class="wallet-address" id="walletFull"></div>
+                    <div class="dropdown-buttons">
+                        <button id="copyWallet" class="dropdown-btn copy-btn">COPY</button>
+                        <button id="disconnectWallet" class="dropdown-btn disconnect-btn">DISCONNECT</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 class="hero-title">ALOGEN ALGORITHM</h1>
+            <p class="hero-subtitle">Next-Generation Autonomous Trading Protocol</p>
+            <p class="hero-description">Powered by Advanced Machine Learning & Distributed Computing</p>
+            <div id="connectedBadge" class="connected-badge hidden">
+                <div class="badge-dot"></div>
+                WALLET CONNECTED
+            </div>
+            <div class="hero-features">
+                <div class="feature-item">AI-OPTIMIZED</div>
+                <div class="feature-item">MULTI-NODE</div>
+                <div class="feature-item">REAL-TIME</div>
+                <div class="feature-item">SECURE</div>
+            </div>
+        </section>
+
+        <!-- Metrics Section -->
+        <section class="metrics">
+            <div class="metric-card gain-card">
+                <div class="metric-header">
+                    <span class="metric-icon">[+]</span>
+                    <span class="metric-label">24H PERFORMANCE</span>
+                </div>
+                <div class="metric-value" id="gains">+0.0080</div>
+                <div class="metric-subtitle">SOL GAINED (+32.5%)</div>
+                <div class="metric-detail">Volume: <span id="volume">127.45</span> SOL</div>
+            </div>
+            <div class="metric-card cost-card">
+                <div class="metric-header">
+                    <span class="metric-icon">[-]</span>
+                    <span class="metric-label">OPERATIONAL COST</span>
+                </div>
+                <div class="metric-value" id="spent">-0.0060</div>
+                <div class="metric-subtitle">SOL INVESTED</div>
+                <div class="metric-detail">Gas Fees: 0.0002 SOL</div>
+            </div>
+            <div class="metric-card profit-card">
+                <div class="metric-header">
+                    <span class="metric-icon">[$$]</span>
+                    <span class="metric-label">NET PROFIT</span>
+                </div>
+                <div class="metric-value" id="profit">+0.0020</div>
+                <div class="metric-subtitle">SOL PROFIT (+8.3%)</div>
+                <div class="metric-detail">ROI: 33.3%</div>
+            </div>
+        </section>
+
+        <!-- Stats Row -->
+        <section class="stats-row">
+            <div class="stat-box">
+                <div class="stat-number" id="totalOps">5847</div>
+                <div class="stat-label">Total Operations</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="activeNodes">47</div>
+                <div class="stat-label">Active Nodes</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">98.7%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">142ms</div>
+                <div class="stat-label">Avg Response</div>
+            </div>
+        </section>
+
+        <!-- Main Grid -->
+        <section class="main-grid">
+            <!-- Left Column -->
+            <div class="grid-left">
+                <!-- Wallet Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">[DB]</span>
+                        <h2>TREASURY WALLET</h2>
+                    </div>
+                    <div class="wallet-address-box">
+                        9YmYwEB8FHFevAYshs6PDPEQXoJFfd8yE6uXzPxf9VEe
+                    </div>
+                    <div class="button-group">
+                        <button id="copyAddress" class="btn primary-btn">COPY ADDRESS</button>
+                        <button id="viewExplorer" class="btn secondary-btn">VIEW EXPLORER</button>
+                    </div>
+                    <div class="balance-grid">
+                        <div class="balance-item">
+                            <div class="balance-label">BALANCE</div>
+                            <div class="balance-value">24.87 SOL</div>
+                        </div>
+                        <div class="balance-item">
+                            <div class="balance-label">STAKED</div>
+                            <div class="balance-value">102.34 SOL</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Status Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">[SYS]</span>
+                        <h2>SYSTEM STATUS</h2>
+                    </div>
+                    <div class="status-list">
+                        <div class="status-item">
+                            <span>Network</span>
+                            <span class="status-value">SOLANA MAINNET</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Protocol Version</span>
+                            <span class="status-value">v2.1.4</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Active Nodes</span>
+                            <span class="status-value"><span id="statusNodes">47</span> NODES</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Trade Success Rate</span>
+                            <span class="status-value">98.7%</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Uptime (30d)</span>
+                            <span class="status-value"><span id="statusUptime">99.87</span>%</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Status</span>
+                            <span class="status-value status-online">
+                                <div class="online-dot"></div>
+                                FULLY OPERATIONAL
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">[FEAT]</span>
+                        <h2>KEY FEATURES</h2>
+                    </div>
+                    <div class="features-list">
+                        <div class="feature-item-detail">
+                            <div class="feature-title">Intelligent Market Analysis</div>
+                            <div class="feature-desc">Real-time pattern recognition and predictive modeling using advanced ML algorithms</div>
+                        </div>
+                        <div class="feature-item-detail">
+                            <div class="feature-title">Risk Management Protocol</div>
+                            <div class="feature-desc">Multi-layer security with automated stop-loss and portfolio diversification</div>
+                        </div>
+                        <div class="feature-item-detail">
+                            <div class="feature-title">Community Governance</div>
+                            <div class="feature-desc">Decentralized voting system for protocol upgrades and parameter adjustments</div>
+                        </div>
+                        <div class="feature-item-detail">
+                            <div class="feature-title">Performance Optimization</div>
+                            <div class="feature-desc">Continuous algorithm refinement with 142ms average execution time</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="grid-right">
+                <!-- Proposals Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">[GOV]</span>
+                        <h2>GOVERNANCE PROPOSALS</h2>
+                        <span class="badge">5 ACTIVE</span>
+                    </div>
+                    <div class="proposals-list">
+                        <div class="proposal-item active">
+                            <div class="proposal-info">
+                                <div class="proposal-id">PROP-001 • EXPIRES IN 3D</div>
+                                <div class="proposal-title">Increase trade frequency to 12s intervals</div>
+                                <div class="proposal-desc">Optimize execution speed for high-volatility markets</div>
+                                <div class="proposal-votes">
+                                    <span class="vote-badge approved">67% APPROVED</span>
+                                    <span class="vote-count">1,234 votes</span>
+                                </div>
+                            </div>
+                            <button class="vote-btn active-vote">VOTE</button>
+                        </div>
+                        <div class="proposal-item active">
+                            <div class="proposal-info">
+                                <div class="proposal-id">PROP-002 • EXPIRES IN 5D</div>
+                                <div class="proposal-title">Add SOL/USDC trading pair integration</div>
+                                <div class="proposal-desc">Expand market coverage and liquidity options</div>
+                                <div class="proposal-votes">
+                                    <span class="vote-badge approved">89% APPROVED</span>
+                                    <span class="vote-count">2,156 votes</span>
+                                </div>
+                            </div>
+                            <button class="vote-btn active-vote">VOTE</button>
+                        </div>
+                        <div class="proposal-item pending">
+                            <div class="proposal-info">
+                                <div class="proposal-id">PROP-003 • EXPIRES IN 7D</div>
+                                <div class="proposal-title">Implement advanced risk management v2.0</div>
+                                <div class="proposal-desc">Enhanced stop-loss and portfolio rebalancing features</div>
+                                <div class="proposal-votes">
+                                    <span class="vote-badge pending">45% PENDING</span>
+                                    <span class="vote-count">892 votes</span>
+                                </div>
+                            </div>
+                            <button class="vote-btn pending-vote">VOTE</button>
+                        </div>
+                        <div class="proposal-item active">
+                            <div class="proposal-info">
+                                <div class="proposal-id">PROP-004 • EXPIRES IN 2D</div>
+                                <div class="proposal-title">Increase staking rewards by 2.5%</div>
+                                <div class="proposal-desc">Incentivize long-term holders and network participants</div>
+                                <div class="proposal-votes">
+                                    <span class="vote-badge approved">76% APPROVED</span>
+                                    <span class="vote-count">1,567 votes</span>
+                                </div>
+                            </div>
+                            <button class="vote-btn active-vote">VOTE</button>
+                        </div>
+                        <div class="proposal-item pending">
+                            <div class="proposal-info">
+                                <div class="proposal-id">PROP-005 • EXPIRES IN 6D</div>
+                                <div class="proposal-title">Deploy additional validation nodes</div>
+                                <div class="proposal-desc">Improve network resilience and processing capacity</div>
+                                <div class="proposal-votes">
+                                    <span class="vote-badge pending">52% PENDING</span>
+                                    <span class="vote-count">1,045 votes</span>
+                                </div>
+                            </div>
+                            <button class="vote-btn pending-vote">VOTE</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Log Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">[LOG]</span>
+                        <h2>SYSTEM ACTIVITY LOG</h2>
+                    </div>
+                    <div class="activity-log">
+                        <div class="log-line success">[12:34:21] &gt; System initialization complete</div>
+                        <div class="log-line info">[12:34:22] &gt; Connected to Solana Mainnet-Beta</div>
+                        <div class="log-line info">[12:34:23] &gt; Loading market data streams...</div>
+                        <div class="log-line success">[12:34:25] &gt; AI model loaded successfully</div>
+                        <div class="log-line success">[12:34:28] &gt; Trade executed: BUY 0.045 SOL</div>
+                        <div class="log-line info">[12:34:29] &gt; Transaction confirmed</div>
+                        <div class="log-line success">[12:34:31] &gt; Trade executed: SELL 0.043 SOL</div>
+                        <div class="log-line info">[12:34:32] &gt; Profit calculated: +0.0004 SOL</div>
+                        <div class="log-line success pulse">[12:34:46] &gt; System operational - All systems nominal</div>
+                    </div>
+                </div>
+
+                <!-- Performance Analytics Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">[PERF]</span>
+                        <h2>PERFORMANCE ANALYTICS</h2>
+                    </div>
+                    <div class="status-list">
+                        <div class="status-item">
+                            <span>7-Day ROI</span>
+                            <span class="status-value">+24.8%</span>
+                        </div>
+                        <div class="status-item">
+                            <span>30-Day ROI</span>
+                            <span class="status-value">+89.3%</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Total Trades (24h)</span>
+                            <span class="status-value">347</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Win Rate</span>
+                            <span class="status-value">68.4%</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Max Drawdown</span>
+                            <span class="status-value">-3.2%</span>
+                        </div>
+                        <div class="status-item">
+                            <span>Sharpe Ratio</span>
+                            <span class="status-value">2.84</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2 class="cta-title">START TRADING WITH ALOGEN</h2>
+            <p class="cta-subtitle">Join <span id="ctaTraders">234</span>+ active traders leveraging AI-powered optimization</p>
+            <p class="cta-description">Experience autonomous trading intelligence with proven results and community-driven governance</p>
+            <div class="cta-buttons">
+                <button id="ctaConnect" class="btn cta-primary">CONNECT & START</button>
+                <button class="btn cta-secondary">VIEW DOCUMENTATION</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>TECHNOLOGY</h3>
+                <p>Built on the Alogen Framework - an advanced open-source autonomous optimization system designed specifically for decentralized trading protocols</p>
+            </div>
+            <div class="footer-section">
+                <h3>PROTOCOL FEATURES</h3>
+                <ul>
+                    <li>Automated Market Making (AMM)</li>
+                    <li>Machine Learning Trade Optimization</li>
+                    <li>Multi-Signature Treasury Security</li>
+                    <li>Community Governance (DAO)</li>
+                    <li>Real-Time Risk Management</li>
+                    <li>Distributed Node Network</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>CONNECT & LEARN</h3>
+                <a href="#">Twitter / X Community</a>
+                <a href="#">Technical Documentation</a>
+                <a href="#">Whitepaper (PDF)</a>
+                <a href="#">Security Audit Report</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 ALOGEN ALGORITHM • AUTONOMOUS TRADING INTELLIGENCE PROTOCOL</p>
+            <p>Built on Solana • Powered by Advanced Machine Learning • Community Governed</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
